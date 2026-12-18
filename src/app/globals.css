@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #FAF9F6;
+  --bg-surface: #FFFFFF;
+  --bg-tint: #F2EFE9;
+  --border-subtle: #E7E5E0;
+  --border-strong: #CFCBC2;
+  --text-primary: #18181B;
+  --text-secondary: #52525B;
+  --text-muted: #78756E;
+  --accent: #18181B;
+  --accent-hover: #2E2E34;
+  --accent-text: #FAF9F6;
+  --error-bg: #FDF4F3;
+  --error-border: #E8C5C1;
+  --error-text: #9B2C2C;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #18181B;
+  color: #FAF9F6;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.kbd-cap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.375rem;
+  height: 1.375rem;
+  padding: 0 0.375rem;
+  border-radius: 0.25rem;
+  border: 1px solid #E7E5E0;
+  border-bottom-color: #D6D3CC;
+  background-color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  color: #78756E;
+}
+
+/* Subtle warm-stone scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF9F6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #DDD9D0;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C6C1B7;
+}
