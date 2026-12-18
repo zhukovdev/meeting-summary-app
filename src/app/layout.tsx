@@ -15,6 +15,8 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
+const THEME_INIT_SCRIPT = `(function(){try{var k='meeting-summary-theme';var s=localStorage.getItem(k);var t=(s==='dark'||s==='light')?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}})();`;
+
 export const metadata: Metadata = {
   title: 'Резюме встречи',
   description:
@@ -27,8 +29,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ru" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="min-h-screen bg-[#FAF9F6] font-sans text-[#18181B]">
+    <html
+      lang="ru"
+      suppressHydrationWarning
+      className={`${inter.variable} ${jetbrainsMono.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="min-h-screen bg-[var(--bg-canvas)] font-sans text-[var(--text-primary)]">
         {children}
       </body>
     </html>

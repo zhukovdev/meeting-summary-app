@@ -46,9 +46,21 @@ describe('normalizeOptionalField', () => {
     }
   });
 
-  it('preserves meaningful trimmed values', () => {
+  it('maps generic ASR speaker labels to null while preserving real names and deadlines', () => {
+    for (const label of [
+      'Спикер 1',
+      'спикер #2',
+      'Speaker 3',
+      'Участник 4',
+      'Неизвестный спикер',
+      'Unknown speaker',
+    ]) {
+      expect(normalizeOptionalField(label)).toBeNull();
+    }
+
     expect(normalizeOptionalField('  Аня  ')).toBe('Аня');
-    expect(normalizeOptionalField('до среды')).toBe('до среды');
+    expect(normalizeOptionalField('Дима')).toBe('Дима');
+    expect(normalizeOptionalField('до среды, 14:00')).toBe('до среды, 14:00');
   });
 });
 
@@ -73,6 +85,19 @@ describe('parseAndValidateSummary', () => {
       { title: 'Подготовить макет', assignee: 'Аня', deadline: null },
       { title: 'Проверить форму', assignee: 'Борис', deadline: null },
     ]);
+  });
+
+  it('recovers from unescaped literal newlines inside JSON summary strings', () => {
+    const raw = `{
+  "summary": "Общий итог.
+
+Итоги и факты:
+• Пункт 1.",
+  "tasks": []
+}`;
+    const result = parseAndValidateSummary(raw);
+    expect(result.summary).toBe('Общий итог.\n\nИтоги и факты:\n• Пункт 1.');
+    expect(result.tasks).toEqual([]);
   });
 
   it('throws LlmServiceError INVALID_RESPONSE on malformed or incomplete output', () => {

@@ -28,4 +28,14 @@ describe('prompt sanitization and rules', () => {
     expect(SYSTEM_PROMPT).toContain('Борис');
     expect(SYSTEM_PROMPT).toContain('"tasks": []');
   });
+
+  it('enforces entity separation, fact-vs-promise, self-correction, delegation, and ASR noise rules', () => {
+    expect(SYSTEM_PROMPT).toContain('Разделение сущностей');
+    expect(SYSTEM_PROMPT).toContain('Факт vs обещание');
+    expect(SYSTEM_PROMPT).toContain('Самоисправления');
+    expect(SYSTEM_PROMPT).toContain('Делегирование');
+    expect(SYSTEM_PROMPT).toContain('галлюцинации ASR');
+    expect(SYSTEM_PROMPT).toContain('Спикер 1');
+    expect(SYSTEM_PROMPT).toContain('Итоги и факты:');
+  });
 });

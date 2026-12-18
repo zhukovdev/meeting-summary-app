@@ -154,6 +154,9 @@ export function extractJsonObject(raw: string): string {
   return trimmed;
 }
 
+const GENERIC_SPEAKER_LABEL_RE =
+  /^(?:спикер|speaker|участник)\s*#?\d+$|^(?:неизвестный(?:\s+спикер)?|unknown(?:\s+speaker)?)$/i;
+
 export function normalizeOptionalField(value: unknown): unknown {
   if (typeof value !== 'string') {
     return value;
@@ -162,7 +165,10 @@ export function normalizeOptionalField(value: unknown): unknown {
   if (trimmed.length === 0) {
     return null;
   }
-  if (NULL_LIKE_STRINGS.has(trimmed.toLowerCase())) {
+  if (
+    NULL_LIKE_STRINGS.has(trimmed.toLowerCase()) ||
+    GENERIC_SPEAKER_LABEL_RE.test(trimmed)
+  ) {
     return null;
   }
   return trimmed;
@@ -230,6 +236,55 @@ export function normalizeRawSummary(raw: unknown): unknown {
   };
 }
 
+function escapeControlCharsInJsonStrings(raw: string): string {
+  let result = '';
+  let inString = false;
+  let escaped = false;
+
+  for (let i = 0; i < raw.length; i += 1) {
+    const ch = raw[i]!;
+
+    if (inString) {
+      if (escaped) {
+        result += ch;
+        escaped = false;
+        continue;
+      }
+      if (ch === '\\') {
+        result += ch;
+        escaped = true;
+        continue;
+      }
+      if (ch === '"') {
+        result += ch;
+        inString = false;
+        continue;
+      }
+      if (ch === '\n') {
+        result += '\\n';
+        continue;
+      }
+      if (ch === '\r') {
+        result += '\\r';
+        continue;
+      }
+      if (ch === '\t') {
+        result += '\\t';
+        continue;
+      }
+      result += ch;
+      continue;
+    }
+
+    if (ch === '"') {
+      inString = true;
+    }
+    result += ch;
+  }
+
+  return result;
+}
+
 export function parseAndValidateSummary(rawContent: string): MeetingSummary {
   if (!rawContent || rawContent.trim().length === 0) {
     throw new LlmServiceError(
@@ -239,15 +294,20 @@ export function parseAndValidateSummary(rawContent: string): MeetingSummary {
     );
   }
 
+  const extracted = extractJsonObject(rawContent);
   let parsedJson: unknown;
   try {
-    parsedJson = JSON.parse(extractJsonObject(rawContent));
+    parsedJson = JSON.parse(extracted);
   } catch {
-    throw new LlmServiceError(
-      'INVALID_RESPONSE',
-      502,
-      'Не удалось разобрать ответ модели. Попробуйте повторить запрос.'
-    );
+    try {
+      parsedJson = JSON.parse(escapeControlCharsInJsonStrings(extracted));
+    } catch {
+      throw new LlmServiceError(
+        'INVALID_RESPONSE',
+        502,
+        'Не удалось разобрать ответ модели. Попробуйте повторить запрос.'
+      );
+    }
   }
 
   const validated = MeetingSummarySchema.safeParse(

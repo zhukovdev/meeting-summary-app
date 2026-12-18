@@ -4,17 +4,58 @@
   --bg-canvas: #FAF9F6;
   --bg-surface: #FFFFFF;
   --bg-tint: #F2EFE9;
+  --bg-disabled: #F7F5F0;
+  --bg-skeleton: #ECE9E2;
   --border-subtle: #E7E5E0;
   --border-strong: #CFCBC2;
+  --border-kbd-bottom: #D6D3CC;
   --text-primary: #18181B;
   --text-secondary: #52525B;
   --text-muted: #78756E;
+  --text-placeholder: #A1A1AA;
+  --text-strike: #A1A1AA;
   --accent: #18181B;
   --accent-hover: #2E2E34;
   --accent-text: #FAF9F6;
   --error-bg: #FDF4F3;
   --error-border: #E8C5C1;
+  --error-input-border: #D68F88;
   --error-text: #9B2C2C;
+  --warn-bg: #F5F2E8;
+  --warn-border: #E0D8C3;
+  --warn-text: #6B5A32;
+  --scrollbar-thumb: #DDD9D0;
+  --scrollbar-thumb-hover: #C6C1B7;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg-canvas: #111110;
+  --bg-surface: #191817;
+  --bg-tint: #22211E;
+  --bg-disabled: #151413;
+  --bg-skeleton: #242320;
+  --border-subtle: #2A2926;
+  --border-strong: #3F3D38;
+  --border-kbd-bottom: #363430;
+  --text-primary: #ECEBE8;
+  --text-secondary: #B5B2AA;
+  --text-muted: #85827A;
+  --text-placeholder: #6B6861;
+  --text-strike: #63605A;
+  --accent: #ECEBE8;
+  --accent-hover: #D8D6CF;
+  --accent-text: #111110;
+  --error-bg: #241615;
+  --error-border: #4D2B28;
+  --error-input-border: #7D443F;
+  --error-text: #F0B4AE;
+  --warn-bg: #231F16;
+  --warn-border: #443B27;
+  --warn-text: #D9C58F;
+  --scrollbar-thumb: #31302C;
+  --scrollbar-thumb-hover: #474540;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -30,14 +71,13 @@ html,
 body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  color-scheme: light;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background-color: #18181B;
-  color: #FAF9F6;
+  background-color: var(--accent);
+  color: var(--accent-text);
 }
 
 .tabular-nums {
@@ -52,13 +92,21 @@ body {
   height: 1.375rem;
   padding: 0 0.375rem;
   border-radius: 0.25rem;
-  border: 1px solid #E7E5E0;
-  border-bottom-color: #D6D3CC;
-  background-color: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-bottom-color: var(--border-kbd-bottom);
+  background-color: var(--bg-surface);
   font-family: var(--font-mono);
   font-size: 11px;
   line-height: 1;
-  color: #78756E;
+  color: var(--text-muted);
+}
+
+:root[data-theme="dark"] .theme-icon-light {
+  display: none;
+}
+
+:root:not([data-theme="dark"]) .theme-icon-dark {
+  display: none;
 }
 
 /* Subtle warm-stone scrollbars */
@@ -68,14 +116,14 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #FAF9F6;
+  background: var(--bg-canvas);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #DDD9D0;
+  background: var(--scrollbar-thumb);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #C6C1B7;
+  background: var(--scrollbar-thumb-hover);
 }
